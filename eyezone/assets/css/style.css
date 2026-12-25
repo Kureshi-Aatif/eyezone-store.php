@@ -1,0 +1,344 @@
+/* =========================================================
+   EyeZone - Modern UI, Animations & Effects Stylesheet
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --ez-primary: #f97316;
+    --ez-primary-hover: #ea580c;
+    --ez-secondary: #ec4899;
+    --ez-accent: #8b5cf6;
+    --ez-dark-900: #0a0915;
+    --ez-dark-800: #0f0c29;
+    --ez-dark-700: #1b1638;
+    --ez-glass-bg: rgba(255, 255, 255, 0.05);
+    --ez-glass-border: rgba(255, 255, 255, 0.1);
+    --ez-glass-hover: rgba(255, 255, 255, 0.09);
+    --ez-radius: 1rem;
+    --ez-shadow-glow: 0 10px 30px -10px rgba(249, 115, 22, 0.35);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+    background-color: #030712;
+    color: #f3f4f6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0b091a;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #f97316, #ec4899);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ea580c, #db2777);
+}
+
+/* Selection */
+::selection {
+    background: #f97316;
+    color: #ffffff;
+}
+
+/* Gradients & Buttons */
+.gradient-text {
+    background: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gradient-border {
+    position: relative;
+    border-radius: var(--ez-radius);
+    background: linear-gradient(135deg, rgba(249,115,22,0.4), rgba(236,72,153,0.4));
+    padding: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -6px rgba(249, 115, 22, 0.4);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: 0.5s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -6px rgba(249, 115, 22, 0.6);
+    filter: brightness(1.05);
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Glassmorphism */
+.nav-glass {
+    background: rgba(10, 8, 26, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Product Cards & Micro-interactions */
+.product-card {
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: #0f111e;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(249, 115, 22, 0.4);
+    box-shadow: 0 20px 40px -15px rgba(249, 115, 22, 0.2), 0 0 25px rgba(236, 72, 153, 0.1);
+}
+
+.product-card .img-zoom {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover .img-zoom {
+    transform: scale(1.08);
+}
+
+/* Floating Animations */
+@keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(1.5deg); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.18; transform: scale(1); }
+    50% { opacity: 0.32; transform: scale(1.08); }
+}
+
+@keyframes cartBounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.35) rotate(-8deg); }
+    60% { transform: scale(0.9) rotate(4deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+.animate-float {
+    animation: floatY 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+    animation: pulseGlow 5s ease-in-out infinite;
+}
+
+.badge-bounce {
+    animation: cartBounce 0.5s ease-in-out;
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Image Gallery Switcher on Product Page */
+.gallery-thumb {
+    transition: all 0.25s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.gallery-thumb.active {
+    border-color: #f97316;
+    box-shadow: 0 0 15px rgba(249, 115, 22, 0.4);
+    transform: scale(1.05);
+}
+
+.gallery-thumb:hover:not(.active) {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Toast Notifications */
+#ezToastContainer {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.ez-toast {
+    pointer-events: auto;
+    background: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid #f97316;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 12px;
+    box-shadow: 0 20px 30px -10px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    min-width: 280px;
+    max-width: 400px;
+    animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s ease;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.ez-toast.toast-leave {
+    opacity: 0;
+    transform: translateX(40px) scale(0.95);
+}
+
+/* Back To Top Button */
+#backToTop {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f97316, #ec4899);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.5);
+    z-index: 999;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backToTop:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 14px 30px -5px rgba(249, 115, 22, 0.7);
+}
+
+/* =========================================================
+   Global Form Input, Select, and Textarea Theme
+   Prevents invisible white text on white input boxes
+   ========================================================= */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+textarea,
+select {
+    background-color: #121026 !important;
+    color: #f9fafb !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    outline: none !important;
+    transition: all 0.2s ease !important;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus {
+    background-color: #171433 !important;
+    color: #ffffff !important;
+    border-color: #f97316 !important;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.25) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9ca3af !important;
+    opacity: 0.9 !important;
+}
+
+/* Browser Autofill Styling */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    -webkit-text-fill-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0px 1000px #121026 inset !important;
+    box-shadow: 0 0 0px 1000px #121026 inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: #ffffff !important;
+}
+
